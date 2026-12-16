@@ -1,0 +1,271 @@
+/* ===== Design tokens (taken from the Figma colour palette) ===== */
+:root {
+  --c-primary: #326765;          /* "1" – teal green */
+  --c-bg: #eff3f2;               /* "2" – light background */
+  --c-dark: #454b49;             /* "4" – dark grey */
+  --c-nav-active: rgba(168, 183, 178, .5);
+  --c-icon-idle: #a8b7b2;
+  --c-border: rgba(69, 75, 73, .15);
+  --c-placeholder: rgba(69, 75, 73, .5);
+  --c-low: #2fae23;
+  --c-medium: #ffee00;
+  --c-high: #ff0000;
+  --c-error: #c0392b;
+  --radius-pill: 3rem;
+  --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+/* ---------------------------------------------------------------
+   Responsive sizing: every size below is in rem, and app.js sets the
+   root font-size so that 1rem = 10 design-pixels x a factor that fits
+   THIS phone's screen (the Figma design is 402 x 874).
+   -> the app fits every phone, with no scrolling.
+   --------------------------------------------------------------- */
+html { font-size: 10px; }   /* app.js adjusts this for the current screen */
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+[hidden] { display: none !important; }
+
+html, body { height: 100%; }
+body {
+  font-family: var(--font);
+  font-size: 1.6rem;
+  background: #d9dfdd;
+  color: var(--c-dark);
+  letter-spacing: -.01em;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+button { font-family: inherit; color: inherit; cursor: pointer; border: 0; background: none; font-size: inherit; }
+input, textarea { font-family: inherit; }
+
+/* ===== App shell ===== */
+.app {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--c-bg);
+  overflow: hidden;
+}
+/* tablets / desktop: show a phone-shaped window in the middle */
+@media (min-width: 600px) {
+  .app { width: 40.2rem; height: 87.4rem; border-radius: 2.8rem; box-shadow: 0 1rem 4rem rgba(0,0,0,.25); }
+}
+
+.screens { flex: 1; min-height: 0; position: relative; }
+.screen { display: none; height: 100%; overflow-y: auto; -webkit-overflow-scrolling: touch; padding-bottom: 2.4rem; }
+/* hide scrollbars everywhere (scrolling still works by touch / wheel) */
+.screen, .sheet { scrollbar-width: none; -ms-overflow-style: none; }
+.screen::-webkit-scrollbar, .sheet::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.screen.active { display: block; }
+.screen-map.active { display: flex; flex-direction: column; padding-bottom: 0; overflow: hidden; }
+/* Home: a flex column so the service grid fills the leftover height – no scrolling needed */
+#home.active { display: flex; flex-direction: column; padding-bottom: 0; }
+
+/* ===== Buttons ===== */
+.btn {
+  min-height: 5.6rem; padding: 0 2rem; border-radius: var(--radius-pill);
+  font-size: 1.8rem; font-weight: 700; letter-spacing: -.01em; text-align: center;
+  transition: transform .08s ease, opacity .15s;
+}
+.btn:active { transform: scale(.97); }
+.btn-primary { background: var(--c-primary); color: var(--c-bg); }
+.btn-outline { background: var(--c-bg); color: var(--c-dark); border: 1px solid rgba(69,75,73,.31); }
+:focus-visible { outline: .3rem solid #7fb3b0; outline-offset: .2rem; }
+
+/* ===== Header bar used on screens 2-4 ===== */
+.topbar {
+  background: var(--c-dark);
+  color: var(--c-bg);
+  height: 11.7rem;
+  padding: 5.2rem 1.6rem 0;
+  border-radius: 0 0 2rem 2rem;
+  text-align: center;
+  flex-shrink: 0;
+  position: sticky;      /* stays in place while the screen scrolls */
+  top: 0;
+  z-index: 10;
+}
+.topbar h1 { font-size: 2.8rem; font-weight: 700; line-height: 1.2; }
+
+/* ===== Screen 1: Home ===== */
+.hero {
+  background: var(--c-dark);
+  color: var(--c-bg);
+  text-align: center;
+  padding: 5rem 2.4rem 2.4rem;
+  border-radius: 0 0 5rem 5rem;
+  box-shadow: 0 .5rem 1rem rgba(0,0,0,.25);
+  flex-shrink: 0;
+}
+.brand { display: flex; align-items: center; justify-content: center; margin-bottom: 2.8rem; }
+.brand-logo {
+  width: 6rem; height: 6rem; border-radius: 50%; z-index: 1; flex: none;
+  background: #ccd8d5; color: var(--c-primary);
+  border: .3rem solid var(--c-primary);
+  display: grid; place-items: center;
+  font-weight: 900; font-size: 3rem; letter-spacing: -.1rem;
+}
+.brand-pill {
+  background: var(--c-bg); border-radius: 2rem;
+  margin-left: -2.6rem; padding: .4rem 1.8rem .4rem 3.8rem;
+  text-align: left; line-height: 1.1;
+}
+.brand-name { display: block; font-size: 2.4rem; font-weight: 800; color: var(--c-dark); }
+.brand-name b { color: var(--c-primary); font-weight: 800; }
+.brand-sub { font-size: 1.2rem; font-weight: 500; color: var(--c-primary); }
+
+.hero h1 { font-size: 3.2rem; font-weight: 800; line-height: 1.0; margin-bottom: 1.8rem; }
+.hero-text { font-size: 1.6rem; font-weight: 300; line-height: 1.25; margin: 0 auto 2.4rem; max-width: 32.2rem; }
+.btn-hero { width: 100%; max-width: 32.2rem; height: 6rem; font-size: 2rem; }
+
+.section-title { font-size: 2.8rem; font-weight: 800; padding: 1.8rem 3.6rem 0; flex-shrink: 0; }
+.service-grid {
+  flex: 1; min-height: 0;
+  display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: auto;
+  align-content: space-evenly;      /* spreads the two rows evenly: no big gap at the bottom */
+  gap: 0 1.4rem; padding: .6rem 2.1rem .6rem;
+}
+.service-tile {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: .6rem;
+  text-align: center; padding: .6rem .2rem; border-radius: 1.4rem;
+}
+.service-tile:active { background: rgba(168,183,178,.25); }
+.tile-icon { width: 4rem; height: 4rem; flex: none; fill: none; stroke: var(--c-primary); stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; margin-bottom: .6rem; }
+/* Text styled like the Figma design: bold title (16), medium description (12), line-height 20.
+   The text block is centred in a fixed-height box, so one-line and two-line titles sit on the same centre line. */
+.tile-text { min-height: 6.2rem; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+.service-tile strong { display: block; font-size: 1.6rem; font-weight: 700; line-height: 2rem; letter-spacing: -.041rem; max-width: 15rem; }
+.service-tile span { display: block; font-size: 1.2rem; font-weight: 500; line-height: 2rem; letter-spacing: -.041rem; }
+
+/* ===== Screen 2: Services ===== */
+/* Services: a flex column – the three cards share the free height evenly, so there are no big white gaps */
+#services.active { display: flex; flex-direction: column; padding-bottom: 0; }
+.card-list { flex: 1 0 auto; padding: 1rem 2.1rem; display: flex; flex-direction: column; justify-content: space-evenly; gap: 1rem; }
+.service-card { display: flex; gap: 1.3rem; align-items: flex-start; }
+.card-img {
+  flex: 0 0 44%; aspect-ratio: 1; border-radius: 1.4rem; overflow: hidden;
+  background: linear-gradient(135deg, #7d8f8b, #454b49);   /* shown until you add your own photos */
+}
+.card-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-body { flex: 1; min-width: 0; align-self: stretch; display: flex; flex-direction: column; }
+.card-body h3 { font-size: 2rem; font-weight: 700; line-height: 1; margin-bottom: 1rem; }
+.card-body p { font-size: 1.6rem; font-weight: 300; line-height: 1.25; }
+.learn-more { margin-top: auto; align-self: flex-end; min-height: 4.4rem; padding: 0 .2rem; font-size: 2rem; font-weight: 700; color: var(--c-primary); }
+
+/* ===== Screen 3: Support request form ===== */
+.form { padding: 1rem 3.1rem 1rem; }
+.service-point-note {
+  background: rgba(50,103,101,.12); color: var(--c-primary);
+  border-radius: 1.2rem; padding: .5rem 1.4rem; font-weight: 700; font-size: 1.4rem; margin-bottom: .6rem;
+}
+.field { margin-bottom: .8rem; border: 0; }
+.field label, .field legend { display: block; font-size: 2rem; font-weight: 400; margin-bottom: .4rem; padding: 0; }
+.field input[type=text], .field input[type=email], .field input[type=tel], .field textarea, .select-btn {
+  width: 100%; min-height: 4.6rem; padding: .8rem 1.2rem;
+  background: var(--c-bg); border: 1px solid var(--c-border); border-radius: 0;
+  font-size: 1.8rem; font-weight: 400; color: var(--c-dark);
+}
+.field textarea { min-height: 8rem; resize: none; display: block; }
+::placeholder { color: var(--c-placeholder); font-weight: 300; opacity: 1; }
+.field input:focus, .field textarea:focus, .select-btn:focus { outline: .2rem solid var(--c-primary); outline-offset: 0; border-color: var(--c-primary); }
+.field.invalid input, .field.invalid textarea, .field.invalid .select-btn { border-color: var(--c-error); }
+.error { color: var(--c-error); font-size: 1.4rem; font-weight: 700; min-height: 0; margin-top: .4rem; }
+.error:empty { display: none; }
+
+.select-wrap { position: relative; }
+.select-btn { display: flex; align-items: center; justify-content: space-between; text-align: left; }
+.select-btn.placeholder #service-value { color: var(--c-placeholder); font-weight: 300; }
+.chev { color: var(--c-placeholder); font-size: 2.2rem; line-height: 1; }
+.select-menu {
+  position: absolute; z-index: 20; left: 0; right: 0; top: calc(100% + .2rem);
+  list-style: none; background: var(--c-bg); border: 1px solid rgba(69,75,73,.3);
+  box-shadow: 0 .8rem 2rem rgba(0,0,0,.2);
+}
+.select-menu li { padding: 1.4rem 1.2rem; font-size: 1.8rem; font-weight: 500; min-height: 5rem; border-bottom: 1px solid var(--c-border); cursor: pointer; }
+.select-menu li:last-child { border-bottom: 0; }
+.select-menu li:hover, .select-menu li:active { background: rgba(168,183,178,.35); }
+
+.priority-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.prio { margin: 0 !important; position: relative; }
+.prio input { position: absolute; opacity: 0; inset: 0; }
+.prio span {
+  display: grid; place-items: center; height: 4.6rem; border: .5rem solid; font-size: 2rem; font-weight: 700; cursor: pointer; background: var(--c-bg);
+}
+.prio-low span    { border-color: rgba(47,174,35,.5);  color: rgba(47,174,35,.85); }
+.prio-medium span { border-color: rgba(255,238,0,.5);  color: rgba(255,238,0,.8); }
+.prio-high span   { border-color: rgba(255,0,0,.5);    color: rgba(255,0,0,.7); }
+.prio input:checked + span { color: #fff; }
+.prio-low input:checked + span    { background: var(--c-low);  border-color: var(--c-low); }
+.prio-medium input:checked + span { background: #d9c800; border-color: #d9c800; color: #333; }
+.prio-high input:checked + span   { background: var(--c-high); border-color: var(--c-high); }
+.prio input:focus-visible + span { outline: .3rem solid #7fb3b0; outline-offset: .2rem; }
+
+.form-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.2rem; }
+.form-actions .btn { min-height: 5.2rem; }
+
+/* ===== Screen 4: Map ===== */
+#map-canvas { flex: 1; min-height: 0; width: 100%; z-index: 0; }
+.popup-title { font-weight: 800; font-size: 1.6rem; margin-bottom: .2rem; }
+.popup-text { font-size: 1.4rem; margin-bottom: .8rem; }
+.popup-btn {
+  display: block; width: 100%; min-height: 4.4rem; padding: 0 1.4rem; border-radius: var(--radius-pill);
+  background: var(--c-primary); color: var(--c-bg); font-weight: 700; font-size: 1.5rem;
+}
+.leaflet-popup-content { font-family: var(--font); margin: 1.4rem 1.6rem; }
+.leaflet-container a.leaflet-popup-close-button { width: 36px; height: 36px; font-size: 22px; line-height: 36px; }
+
+/* ===== Bottom navigation ===== */
+.bottom-nav {
+  flex-shrink: 0; height: 8.6rem; padding: 1.6rem 2.4rem; z-index: 5;
+  display: flex; align-items: center; gap: 1.2rem;
+  background: var(--c-bg); box-shadow: 0 -.2rem .8rem rgba(69,75,73,.12);
+}
+.nav-btn {
+  flex: 1; min-height: 4.6rem; padding: 1.2rem; border-radius: 1.2rem;
+  display: flex; align-items: center; justify-content: center; gap: .8rem;
+  color: var(--c-icon-idle); font-size: 1.4rem; font-weight: 700;
+}
+.nav-btn svg { width: 2.4rem; height: 2.2rem; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nav-btn span { display: none; }
+.nav-btn.active { flex: 0 0 auto; background: var(--c-nav-active); color: var(--c-primary); }
+.nav-btn.active span { display: inline; }
+
+/* ===== Overlays ===== */
+.overlay {
+  position: absolute; inset: 0; z-index: 2000;
+  background: rgba(69,75,73,.55);
+  display: flex; align-items: flex-end; justify-content: center;
+  animation: fade .2s ease;
+}
+.sheet {
+  position: relative; width: 100%; max-height: 90%; overflow-y: auto;
+  background: var(--c-bg); border-radius: 2.8rem 2.8rem 0 0; padding: 3.2rem 3.6rem 2.8rem;
+  animation: slide .25s ease;
+}
+.sheet h2 { font-size: 2.4rem; font-weight: 800; margin-bottom: 1.4rem; padding-right: 3.6rem; }
+.sheet h3 { font-size: 1.8rem; font-weight: 800; margin: 1rem 0 .6rem; }
+.sheet ul { padding-left: 2rem; font-size: 1.6rem; font-weight: 400; line-height: 1.35; margin-bottom: 1.4rem; }
+.sheet li { margin-bottom: .4rem; }
+.sheet p { font-size: 1.6rem; font-weight: 400; line-height: 1.35; margin-bottom: 2rem; }
+.sheet .btn { width: 100%; }
+.sheet-close { position: absolute; top: 1.2rem; right: 1.2rem; width: 4.4rem; height: 4.4rem; font-size: 2rem; color: var(--c-dark); }
+
+.sheet-center { text-align: center; border-radius: 2.8rem; margin: auto 1.6rem; width: calc(100% - 3.2rem); max-height: none; align-self: center; }
+.sheet-center h2 { padding-right: 0; font-size: 2.6rem; }
+.sheet-center { padding-left: 1.6rem; padding-right: 1.6rem; }
+.sheet-center p { font-size: 1.5rem; white-space: nowrap; }   /* the message is written as exactly two rows */
+.success-icon { width: 5.8rem; height: 5.8rem; margin: 0 auto 1.8rem; border-radius: 50%; background: var(--c-primary); display: grid; place-items: center; }
+.success-icon svg { width: 3.2rem; height: 3.2rem; fill: none; stroke: var(--c-bg); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.success-summary { font-size: 1.4rem !important; font-weight: 700 !important; color: var(--c-primary); }
+.success-summary:empty { display: none; }
+.link-btn { display: block; margin: 1.2rem auto 0; min-height: 4.4rem; padding: 0 1.6rem; font-size: 1.6rem; font-weight: 700; color: var(--c-dark); }
+
+@keyframes fade { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slide { from { transform: translateY(4rem); opacity: .5 } to { transform: none; opacity: 1 } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
